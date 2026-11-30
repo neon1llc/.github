@@ -24,7 +24,7 @@ I'm [Pradeep Tathineni](https://www.linkedin.com/in/pradeep-tathineni/), and neo
 | [Networks, devices, and connected systems](https://neon1.tech/knowledge/guides/use-case-networks/) | Segmented, monitored networks and secure access. |
 | [Security readiness](https://neon1.tech/knowledge/guides/use-case-security-readiness/) | Risk assessment, controls, and audit evidence. |
 
-When a project needs a licensed installer, an independent auditor, or a penetration tester, I bring in a vetted one and write their role into the proposal. A partner on your project is named in its proposal.
+When a project needs a licensed installer, an independent auditor, or a penetration tester, I bring in a vetted one and write their role into the proposal.
 
 ### Client work
 
