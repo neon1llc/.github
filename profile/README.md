@@ -19,17 +19,21 @@ I'm [Pradeep Tathineni](https://www.linkedin.com/in/pradeep-tathineni/), and neo
 
 | Service | What it covers |
 | ------- | -------------- |
+| [Custom software](https://neon1.tech/knowledge/guides/use-case-custom-software/) | Web applications, portals, internal tools, and APIs. |
 | [Workflow automation](https://neon1.tech/knowledge/guides/use-case-workflows/) | Connect systems, automate the gaps, build what's missing. |
-| [Cloud and AI engineering](https://neon1.tech/knowledge/guides/use-case-cloud/) | Infrastructure, migrations, and AI with evaluation and access control. |
-| [Networks, devices, and connected systems](https://neon1.tech/knowledge/guides/use-case-networks/) | Segmented, monitored networks and secure access. |
+| [Cloud, DevOps, and AI](https://neon1.tech/knowledge/guides/use-case-cloud/) | Architecture, infrastructure as code, pipelines, and AI with evaluation and access control. |
+| [Modernization](https://neon1.tech/knowledge/guides/use-case-modernization/) | Rebuild, migrate, retrofit, upgrade, or repair what you have. |
+| [Networks, connected devices, and IoT](https://neon1.tech/knowledge/guides/use-case-networks/) | Segmented, monitored networks, secure access, and connected devices. |
 | [Security readiness](https://neon1.tech/knowledge/guides/use-case-security-readiness/) | Risk assessment, controls, and audit evidence. |
+| [Security awareness](https://neon1.tech/knowledge/guides/use-case-security-awareness/) | Sessions on online, physical, and organizational security. |
+| [General tech support](https://neon1.tech/knowledge/guides/use-case-tech-support/) | Computers, phones, accounts, Wi-Fi, printers, and backups, fixed and explained. |
 
 When a project needs a licensed installer, an independent auditor, or a penetration tester, I bring in a vetted one and write their role into the proposal.
 
 ### Client work
 
-- **[Permission-aware document assistant](https://neon1.tech/knowledge/case-studies/answers-in-seconds/) for an accounting firm.** Subcontract with an AWS Select Partner. Median lookup from about 5 minutes to 14 seconds, and recall from 72% to 94%, on an 80-question test set.
-- **[Patient intake portal](https://neon1.tech/knowledge/case-studies/intake-out-of-the-inbox/) for a dermatology practice.** Subcontract with an AWS Select Partner. Median intake from 2.6 days to 3.4 hours, and staff time from 24 to 8 minutes each.
+- **[Permission-aware document assistant](https://neon1.tech/knowledge/case-studies/answers-in-seconds/) for an accounting firm.** Lead engineer, subcontracted to the firm that held the contract. Median lookup from about 5 minutes to 14 seconds, and recall from 72% to 94%, on an 80-question test set.
+- **[Patient intake portal](https://neon1.tech/knowledge/case-studies/intake-out-of-the-inbox/) for a dermatology practice.** Lead engineer, subcontracted to the firm that held the contract. Median intake from 2.6 days to 3.4 hours, and staff time from 24 to 8 minutes each.
 - **[Two-site server migration](https://neon1.tech/knowledge/case-studies/two-offices-off-local-servers/) for an automotive business.** A neon1 engagement with the client's technical lead. Both locations moved with no application rewrite, records reconciled, and restore tested.
 - **[Operations integration and monitoring](https://neon1.tech/knowledge/case-studies/one-view-of-the-shop/) for a small local business.** A neon1 engagement. The owner acts on problems from anywhere, not only on site.
 - **[Security awareness sessions](https://neon1.tech/knowledge/case-studies/security-for-non-security-people/) for schools, families, and teams.** A neon1 engagement. Informational sessions, with accounts and devices secured during the session.
