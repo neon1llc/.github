@@ -1,7 +1,7 @@
 <h1 align="center">neon1</h1>
 
 <p align="center">
-  Independent engineering and technology consulting.
+  Independent engineering for cloud, AI, and business software.
 </p>
 
 <p align="center">
@@ -13,60 +13,32 @@
 
 ---
 
-I'm [Pradeep Tathineni](https://www.linkedin.com/in/pradeep-tathineni/), and neon1 is my independent consulting practice. I design, build, and modernize software, cloud, AI, and network systems, and the security around them, for businesses, technical teams, and individuals. Before neon1, I spent more than eight years as a cloud and DevOps engineer, mostly on AWS.
-
-### Services
-
-| Service | What it covers |
-| ------- | -------------- |
-| [Custom software](https://neon1.tech/knowledge/guides/use-case-custom-software/) | Web applications, portals, internal tools, and APIs. |
-| [Workflow automation](https://neon1.tech/knowledge/guides/use-case-workflows/) | Connect systems, automate the gaps, build what's missing. |
-| [Cloud, DevOps, and AI](https://neon1.tech/knowledge/guides/use-case-cloud/) | Architecture, infrastructure as code, pipelines, and AI with evaluation and access control. |
-| [Modernization](https://neon1.tech/knowledge/guides/use-case-modernization/) | Rebuild, migrate, retrofit, upgrade, or repair what you have. |
-| [Networks, connected devices, and IoT](https://neon1.tech/knowledge/guides/use-case-networks/) | Segmented, monitored networks, secure access, and connected devices. |
-| [Security readiness](https://neon1.tech/knowledge/guides/use-case-security-readiness/) | Risk assessment, controls, and audit evidence. |
-| [Security awareness](https://neon1.tech/knowledge/guides/use-case-security-awareness/) | Sessions on online, physical, and organizational security. |
-| [General tech support](https://neon1.tech/knowledge/guides/use-case-tech-support/) | Computers, phones, accounts, Wi-Fi, printers, and backups, fixed and explained. |
-
-When a project needs a licensed installer, an independent auditor, or a penetration tester, I bring in a vetted one and write their role into the proposal.
+I'm [Pradeep Tathineni](https://www.linkedin.com/in/pradeep-tathineni/), and neon1 is my independent consulting practice. I design, build, and fix the systems small businesses and technical teams run on, mostly on AWS. Before neon1, I spent more than eight years as a cloud and DevOps engineer.
 
 ### Client work
 
-- **[Permission-aware document assistant](https://neon1.tech/knowledge/case-studies/answers-in-seconds/) for an accounting firm.** Lead engineer, subcontracted to the firm that held the contract. Median lookup from about 5 minutes to 14 seconds, and recall from 72% to 94%, on an 80-question test set.
+- **[Permission-aware document assistant](https://neon1.tech/knowledge/case-studies/answers-in-seconds/) for an accounting firm.** Lead engineer, subcontracted to the firm that held the contract. Median lookup from about 5 minutes to 14 seconds, and recall from about 70% to over 90%, on an 80-question test set.
 - **[Patient intake portal](https://neon1.tech/knowledge/case-studies/intake-out-of-the-inbox/) for a dermatology practice.** Lead engineer, subcontracted to the firm that held the contract. Median intake from 2.6 days to 3.4 hours, and staff time from 24 to 8 minutes each.
-- **[Two-site server migration](https://neon1.tech/knowledge/case-studies/two-offices-off-local-servers/) for an automotive business.** A neon1 engagement with the client's technical lead. Both locations moved with no application rewrite, records reconciled, and restore tested.
-- **[Operations integration and monitoring](https://neon1.tech/knowledge/case-studies/one-view-of-the-shop/) for a small local business.** A neon1 engagement. The owner acts on problems from anywhere, not only on site.
-- **[Security awareness sessions](https://neon1.tech/knowledge/case-studies/security-for-non-security-people/) for schools, families, and teams.** A neon1 engagement. Informational sessions, with accounts and devices secured during the session.
+- **[Two-site server migration](https://neon1.tech/knowledge/case-studies/two-offices-off-local-servers/) for an automotive business.** A neon1 engagement with the client's technical lead. Both offices moved with no application rewrite.
+- **[Operations integration and monitoring](https://neon1.tech/knowledge/case-studies/one-view-of-the-shop/) for a small local business.** A neon1 engagement. Point-of-sale and order tracking joined into one view.
 
-### How a project runs
+### Services
 
-1. **Listen.** Goals, systems, people, constraints, and who will own the result.
-2. **Propose.** A recommendation, or options when the choice is real, with scope, acceptance criteria, cost to build and run, and alternatives.
-3. **Decide.** You approve the scope and price. Sometimes the answer is a setting, an existing product, or no change.
-4. **Build.** Reviewable changes, tested against the acceptance criteria, including failure and rollback. You approve scope changes.
-5. **Hand over.** Evidence it meets the criteria, documentation, and a walkthrough for whoever runs it. Ongoing care is optional.
-
-Your accounts, data, code, and documentation stay yours.
+Seven [services](https://neon1.tech/knowledge/engagement/services/): custom software, workflow automation, cloud, DevOps, and AI, modernization, networks, connected devices, and IoT, security readiness and awareness, and general tech support.
 
 AI helps me research, polish, review, and build faster. I decide, approve every release, and answer for the result. [How I work with AI](https://neon1.tech/knowledge/policies/ai-use/).
 
 ### Contact
 
-Tell me what you're working on, or ask for an opinion on a design, system, or decision. [Email](mailto:hello@neon1.tech), call or text [(424) 32-NEON1](tel:+14243263661), or [book a 30-minute call](https://calendly.com/book-neon1/initial). To write first, outline up to three projects in a free [1NEON account](https://neon1.tech/knowledge/guides/free-accounts/). In 1NEON, you manage and oversee each project through needs, execution, observation, and next steps. [See a walkthrough](https://neon1.tech/1NEON/live) with fictional data.
+[Email](mailto:hello@neon1.tech), call or text [(424) 32-NEON1](tel:+14243263661), or [book a 30-minute call](https://calendly.com/book-neon1/initial). Remote across the US, or on site within 30 miles of Queens, NY.
 
-Remote across the US, or on site within about 30 miles of Queens, NY.
-
-### Public code and resources
-
-Independent projects and open guides, public here and separate from client work. FSL-1.1 lets you read, run, and change the code for anything but a competing product, and each release becomes Apache-2.0 two years later. CC BY-ND lets you share the text unchanged, with credit. Each repository's `LICENSE` files govern it, and each README says what has been tested.
-
-#### Tools
+### Tools
 
 - **[AWS CLIP](https://github.com/neon1llc/aws-clip).** AWS CLI Plus: account checks and approval prompts around the AWS CLI. A safety prompt, not access control. MIT.
 - **[DeployOps](https://github.com/neon1llc/deploy-ops).** A local developer preview of deploys with checks, approvals, and rollback. Apache-2.0.
 - **[refmark](https://github.com/neon1llc/refmark).** Flags changed sources your documents cite, for review. MIT.
 
-#### Security guides
+### Security guides
 
 - **[Ready, Secure, Go](https://github.com/neon1llc/ready-secure-go).** Security steps for each kind of space, from a home network to an office preparing for SOC 2. CC BY-SA 4.0 text, MIT code.
 - **[SOC 2 readiness, step by step](https://github.com/neon1llc/soc-2-readiness).** A control map, evidence checklists, and what to fix before an audit. CC BY-SA 4.0 text, MIT code.
@@ -75,7 +47,7 @@ Independent projects and open guides, public here and separate from client work.
 - **[Phishing awareness session kit](https://github.com/neon1llc/phishing-awareness-kit).** Slides, exercises, and a one-page takeaway for an hour on scams and safer accounts. CC BY-SA 4.0 text, MIT code.
 - **[Household tech handbook](https://github.com/neon1llc/household-tech-handbook).** Passwords, backups, the router, kids' devices, and helping aging parents. CC BY-SA 4.0 text, MIT code.
 
-#### This site
+### This site
 
 - **[neon1-corpus](https://github.com/neon1llc/neon1-corpus).** neon1's public writing, in Markdown, shared by the site, 1NEON, and Neo. CC BY-ND 4.0 text, FSL-1.1 tools.
 - **[neon1-site](https://github.com/neon1llc/neon1-site).** The neon1.tech website, its Knowledge Center, and its blog. FSL-1.1 code, CC BY-ND 4.0 text.
