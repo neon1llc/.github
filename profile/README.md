@@ -26,7 +26,7 @@ neon1 is [Pradeep Tathineni](https://www.linkedin.com/in/pradeep-tathineni/)'s i
 
 Seven [services](https://neon1.tech/knowledge/engagement/services/): custom software, workflow automation, cloud, DevOps, and AI, modernization, networks, connected devices, and IoT, security readiness and awareness, and general tech support.
 
-AI speeds up research, polish, review, and building. Pradeep decides, approves every release, and answers for the result. [How neon1 uses AI](https://neon1.tech/knowledge/policies/ai-use/).
+AI speeds up research, polish, review, and building. Pradeep decides and approves every release. [How neon1 uses AI](https://neon1.tech/knowledge/policies/ai-use/).
 
 ### Contact
 
