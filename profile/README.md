@@ -13,7 +13,7 @@
 
 ---
 
-I'm [Pradeep Tathineni](https://www.linkedin.com/in/pradeep-tathineni/), and neon1 is my independent consulting practice. I design, build, and fix the systems small businesses and technical teams run on, mostly on AWS. Before neon1, I spent more than eight years as a cloud and DevOps engineer.
+neon1 is [Pradeep Tathineni](https://www.linkedin.com/in/pradeep-tathineni/)'s independent consulting practice. It designs, builds, and fixes the systems small businesses and technical teams run on, mostly on AWS, on more than eight years of cloud and DevOps engineering.
 
 ### Client work
 
@@ -26,7 +26,7 @@ I'm [Pradeep Tathineni](https://www.linkedin.com/in/pradeep-tathineni/), and neo
 
 Seven [services](https://neon1.tech/knowledge/engagement/services/): custom software, workflow automation, cloud, DevOps, and AI, modernization, networks, connected devices, and IoT, security readiness and awareness, and general tech support.
 
-AI helps me research, polish, review, and build faster. I decide, approve every release, and answer for the result. [How I work with AI](https://neon1.tech/knowledge/policies/ai-use/).
+AI speeds up research, polish, review, and building. Pradeep decides, approves every release, and answers for the result. [How neon1 uses AI](https://neon1.tech/knowledge/policies/ai-use/).
 
 ### Contact
 
