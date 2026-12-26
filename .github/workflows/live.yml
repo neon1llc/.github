@@ -1,0 +1,55 @@
+# .github/workflows/live.yml - daily check of what visitors reach
+#
+# Fails when a live page or a booking link on it stops answering.
+
+name: neon1 live links
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/live.yml"
+  schedule:
+    - cron: "17 11 * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  live:
+    name: Check live pages and booking links
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check live pages and booking links
+        shell: bash
+        run: |
+          set -uo pipefail
+          fetch=(curl -sS --max-time 30 --retry 3 --retry-all-errors -A neon1-live-check)
+          failed=0
+          links=""
+
+          status() { "${fetch[@]}" -L -o /dev/null -w '%{http_code}' "$1" || true; }
+
+          for page in / /knowledge/ /blog/ /1NEON/; do
+            url="https://neon1.tech$page"
+            code=$(status "$url")
+            echo "$code $url"
+            [[ $code == 200 ]] || failed=1
+            body=$("${fetch[@]}" -L "$url" || true)
+            links+=$(grep -oE 'https://calendly\.com/[^"<> )]+' <<<"$body" || true)$'\n'
+          done
+
+          links=$(sort -u <<<"$links" | sed '/^$/d')
+          if [[ -z $links ]]; then
+            echo "No booking link found on the live pages."
+            exit 1
+          fi
+
+          while read -r link; do
+            code=$(status "$link")
+            echo "$code $link"
+            [[ $code == 200 ]] || failed=1
+          done <<<"$links"
+
+          exit "$failed"
