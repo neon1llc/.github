@@ -17,49 +17,43 @@ I'm [Pradeep Tathineni](https://www.linkedin.com/in/pradeep-tathineni/), and neo
 
 ### Services
 
-| Service | What it covers |
-| ------- | -------------- |
-| [Workflow automation](https://neon1.tech/knowledge/guides/use-case-workflows/) | Connect systems, automate the gaps, build what's missing. |
-| [Cloud and AI engineering](https://neon1.tech/knowledge/guides/use-case-cloud/) | Infrastructure, migrations, and AI with evaluation and access control. |
-| [Networks, devices, and connected systems](https://neon1.tech/knowledge/guides/use-case-networks/) | Segmented, monitored networks and secure access. |
-| [Security readiness](https://neon1.tech/knowledge/guides/use-case-security-readiness/) | Risk assessment, controls, and audit evidence. |
+- [Custom software](https://neon1.tech/knowledge/guides/use-case-custom-software/)
+- [Workflow automation](https://neon1.tech/knowledge/guides/use-case-workflows/)
+- [Cloud, DevOps, and AI](https://neon1.tech/knowledge/guides/use-case-cloud/)
+- [Modernization](https://neon1.tech/knowledge/guides/use-case-modernization/)
+- [Networks, connected devices, and IoT](https://neon1.tech/knowledge/guides/use-case-networks/)
+- [Security readiness and awareness](https://neon1.tech/knowledge/guides/use-case-security-readiness/)
+- [General tech support](https://neon1.tech/knowledge/guides/use-case-tech-support/)
 
-When a project needs a licensed installer, an independent auditor, or a penetration tester, I bring in a vetted one and write their role into the proposal. A partner on your project is named in its proposal.
+### Work
 
-### Client work
-
-- **[Permission-aware document assistant](https://neon1.tech/knowledge/case-studies/answers-in-seconds/) for an accounting firm.** Subcontract with an AWS Select Partner. Median lookup from about 5 minutes to 14 seconds, and recall from 72% to 94%, on an 80-question test set.
-- **[Patient intake portal](https://neon1.tech/knowledge/case-studies/intake-out-of-the-inbox/) for a dermatology practice.** Subcontract with an AWS Select Partner. Median intake from 2.6 days to 3.4 hours, and staff time from 24 to 8 minutes each.
-- **[Two-site server migration](https://neon1.tech/knowledge/case-studies/two-offices-off-local-servers/) for an automotive business.** A neon1 engagement with the client's technical lead. Both locations moved with no application rewrite, records reconciled, and restore tested.
-- **[Operations integration and monitoring](https://neon1.tech/knowledge/case-studies/one-view-of-the-shop/) for a small local business.** A neon1 engagement. The owner acts on problems from anywhere, not only on site.
-- **[Security awareness sessions](https://neon1.tech/knowledge/case-studies/security-for-non-security-people/) for schools, families, and teams.** A neon1 engagement. Informational sessions, with accounts and devices secured during the session.
+- **[Permission-aware document assistant](https://neon1.tech/knowledge/case-studies/answers-in-seconds/) for an accounting firm.** As a subcontractor. Median lookup from about 5 minutes to 14 seconds, and recall from about 70% to over 90%, on 80 test questions.
+- **[Patient intake portal](https://neon1.tech/knowledge/case-studies/intake-out-of-the-inbox/) for a dermatology practice.** As a subcontractor. Median intake from 2.6 days to 3.4 hours, and staff time from 24 to 8 minutes each.
+- **[Two-site server migration](https://neon1.tech/knowledge/case-studies/two-offices-off-local-servers/) for an automotive business.** Both offices moved to AWS without an application rewrite.
+- **[Operations integration and monitoring](https://neon1.tech/knowledge/case-studies/one-view-of-the-shop/) for a small local business.** Two systems in one view, from the floor or from home.
+- **[Security awareness sessions](https://neon1.tech/knowledge/case-studies/security-for-non-security-people/) for schools, families, and teams.** Community education.
 
 ### How a project runs
 
-1. **Listen.** Goals, systems, people, constraints, and who will own the result.
-2. **Propose.** A recommendation, or options when the choice is real, with scope, acceptance criteria, cost to build and run, and alternatives.
-3. **Decide.** You approve the scope and price. Sometimes the answer is a setting, an existing product, or no change.
-4. **Build.** Reviewable changes, tested against the acceptance criteria, including failure and rollback. You approve scope changes.
-5. **Hand over.** Evidence it meets the criteria, documentation, and a walkthrough for whoever runs it. Ongoing care is optional.
+1. **Needs.** Your goals, systems, and people, then a recommendation with scope, price, and acceptance criteria for you to approve.
+2. **Execute.** Reviewable changes, tested against those criteria.
+3. **Observe.** Evidence that it works.
+4. **Normalize.** Documentation and a walkthrough, so it becomes the normal way you work.
 
-Your accounts, data, code, and documentation stay yours.
-
-AI helps me research, polish, review, and build faster. I decide, approve every release, and answer for the result. [How I work with AI](https://neon1.tech/knowledge/policies/ai-use/).
+Your accounts, data, code, and documentation stay yours. [How I work with AI](https://neon1.tech/knowledge/policies/ai-use/).
 
 ### Contact
 
-Tell me what you're working on, or ask for an opinion on a design, system, or decision. [Email](mailto:hello@neon1.tech), call or text [(424) 32-NEON1](tel:+14243263661), or [book a 30-minute call](https://calendly.com/book-neon1/initial). To write first, outline up to three projects in a free [1NEON account](https://neon1.tech/knowledge/guides/free-accounts/). In 1NEON, you manage and oversee each project through needs, execution, observation, and next steps. [See a walkthrough](https://neon1.tech/1NEON/live) with fictional data.
+[Email](mailto:hello@neon1.tech), call or text [(424) 32-NEON1](tel:+14243263661), or [book a 30-minute call](https://calendly.com/book-neon1/initial). You can also outline a project in a free [1NEON account](https://neon1.tech/knowledge/guides/free-accounts/), or [see a walkthrough](https://neon1.tech/1NEON/live) with fictional data.
 
 Remote across the US, or on site by arrangement.
 
-### Public code and resources
-
-Independent projects and open guides, public here and separate from client work. FSL-1.1 lets you read, run, and change the code for anything but a competing product, and each release becomes Apache-2.0 two years later. CC BY-ND lets you share the text unchanged, with credit. Each repository's `LICENSE` files govern it, and each README says what has been tested.
+### Public code and guides
 
 #### Tools
 
-- **[AWS CLIP](https://github.com/neon1llc/aws-clip).** AWS CLI Plus: account checks and approval prompts around the AWS CLI. A safety prompt, not access control. MIT.
-- **[DeployOps](https://github.com/neon1llc/deploy-ops).** A local developer preview of deploys with checks, approvals, and rollback. Apache-2.0.
+- **[AWS CLIP](https://github.com/neon1llc/aws-clip).** AWS CLI Plus: account checks and approval prompts around the AWS CLI. MIT.
+- **[DeployOps](https://github.com/neon1llc/deploy-ops).** Deploys with checks, approvals, and rollback. Apache-2.0.
 - **[refmark](https://github.com/neon1llc/refmark).** Flags changed sources your documents cite, for review. MIT.
 
 #### Security guides
@@ -77,7 +71,7 @@ Independent projects and open guides, public here and separate from client work.
 - **[neon1-site](https://github.com/neon1llc/neon1-site).** The neon1.tech website, its Knowledge Center, and its blog. FSL-1.1 code, CC BY-ND 4.0 text.
 - **[neon1-1NEON](https://github.com/neon1llc/neon1-1NEON).** 1NEON, the client portal. MIT.
 - **[neon1-chat](https://github.com/neon1llc/neon1-chat).** Neo, the site's assistant, answering from neon1's public pages. FSL-1.1 code, CC BY-ND 4.0 text.
-- **[neon1-aws-infrastructure](https://github.com/neon1llc/neon1-aws-infrastructure).** Terraform for neon1.tech on AWS. FSL-1.1 code, CC BY-ND 4.0 text.
+- **[neon1-aws-core](https://github.com/neon1llc/neon1-aws-core).** Terraform for neon1.tech on AWS. FSL-1.1 code, CC BY-ND 4.0 text.
 
 ---
 
