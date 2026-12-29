@@ -252,8 +252,8 @@ def check_terraform(repo: Repo) -> None:
     for name in repo.of(".tf"):
         text = repo.read(name)
         line = lambda at: text.count("\n", 0, at) + 1
-        for block in re.finditer(r'^(variable|output)\s+"([^"]+)"\s*\{(.*?)^\}|^(?:variable|output)\s+"([^"]+)"\s*\{(.*)\}$', text, re.M | re.S):
-            body = block[3] or block[5] or ""
+        for block in re.finditer(r'^(variable|output)\s+"[^"]+"\s*\{(?:([^\n]*)\}$|.*?^\})', text, re.M | re.S):
+            body = block[0]
             if not re.search(r"\bdescription\s*=", body) or (block[1] == "variable" and not re.search(r"\btype\s*=", body)):
                 repo.add("TF-02", f"{name}:{line(block.start())}")
         for block in re.finditer(r'^(resource|module|data) "', text, re.M):
@@ -285,10 +285,16 @@ def check_workflows(repo: Repo) -> None:
         repo.add("GHA-09", f"{found['filepath']}:{found['line']} {found['message'][:80]}")
     out = subprocess.run(["zizmor", "--offline", "--quiet", "--format", "json", "--no-exit-codes", *files], cwd=repo.root, capture_output=True, text=True).stdout
     for found in json.loads(out or "[]"):
-        if found["ident"] in ZIZMOR and found["determinations"]["confidence"] != "Low" and found["determinations"]["severity"] != "Informational":
+        judged = found["determinations"]
+        # A kept token is always a guess to the tool, since it can't see what later steps do
+        sure = judged["confidence"] != "Low" or found["ident"] == "artipacked"
+        if found["ident"] in ZIZMOR and sure and judged["severity"] != "Informational":
             place = found["locations"][0]
             local = place["symbolic"]["key"].get("Local", {})
             name = local.get("given_path") or local.get("verbatim_path", "")
+            # A workflow that pushes needs the token it keeps
+            if found["ident"] == "artipacked" and "git push" in repo.read(short(repo, name)):
+                continue
             repo.add(ZIZMOR[found["ident"]], f"{short(repo, name)}:{place['concrete']['location']['start_point']['row'] + 1}")
 
 

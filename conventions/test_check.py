@@ -40,7 +40,7 @@ BAD = {
     "scripts/hints.py": ("PY-02", "# scripts/hints.py - Hints.\ndef go():\n    return 1\n"),
     "scripts/bare.py": ("PY-03", "# scripts/bare.py - Bare.\ntry:\n    pass\nexcept:\n    pass\n"),
     "scripts/order.py": ("PY-05", "# scripts/order.py - Order.\nimport sys\nimport os\n\nprint(os, sys)\n"),
-    "infra/variables.tf": ("TF-02", "# infra/variables.tf - Inputs.\nvariable \"a\" {\n  type = string\n}\n"),
+    "infra/variables.tf": ("TF-02", "# infra/variables.tf - Inputs.\nvariable \"a\" { type = string }\nvariable \"b\" {\n  type = string\n}\n"),
     "infra/main.tf": ("TF-03", "# infra/main.tf - Queue.\n\nresource \"aws_sqs_queue\" \"main\" {\n}\n"),
     "infra/switch.tf": ("TF-04", "# infra/switch.tf - Switch.\nlocals {\n  big = var.env == \"prod\"\n}\n"),
     ".github/workflows/run.yml": ("GHA-07", "# .github/workflows/run.yml - Run.\nname: run\non: push\npermissions: {}\njobs:\n  go:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v5\n"),
@@ -86,6 +86,8 @@ class CheckTests(unittest.TestCase):
                 self.assertTrue(any(where in miss for miss in misses[rule]), f"{rule} not found in {name}")
         self.assertEqual(misses["REPO-03"], ["v0.9.0"])
         self.assertEqual(len(misses["GHA-01"]), 1)
+        self.assertEqual(len(misses["GHA-04"]), 1)
+        self.assertEqual(len(misses["TF-02"]), 2)
         self.assertFalse(any("gear" in miss for miss in misses["JS-02"]))
 
     def test_tidy_files_pass(self):
