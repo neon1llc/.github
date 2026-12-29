@@ -45,7 +45,9 @@ RULES = {
     "CSS-03": "ID selector or class name",
     "CSS-04": "`!important`",
     "CSS-05": "old min- or max-width form",
+    "CSS-06": "hover repaints a pressed control",
     "CSS-07": "selector written twice",
+    "CSS-10": "icon drawn in a stylesheet",
     "MIX-01": "style written in TSX",
     "SH-01": "not strict Bash",
     "SH-02": "ShellCheck finding",
@@ -87,6 +89,8 @@ STYLELINT = {
     "selector-max-id": "CSS-03",
     "selector-class-pattern": "CSS-03",
     "neon1/no-important": "CSS-04",
+    "neon1/hover-under-pressed": "CSS-06",
+    "neon1/no-drawn-icon": "CSS-10",
     "media-feature-range-notation": "CSS-05",
     "no-duplicate-selectors": "CSS-07",
 }
