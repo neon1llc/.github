@@ -1,0 +1,3 @@
+# .gitignore - Installed linters and caches stay out of Git.
+node_modules/
+__pycache__/
