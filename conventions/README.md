@@ -1,0 +1,41 @@
+# Code conventions check
+
+Counts where a neon1 repository misses the shared code conventions, by rule. It reports and passes until a repository opts in to strict.
+
+## Run it
+
+```bash
+conventions/run.sh /tmp/conventions path/to/repo
+```
+
+Then, with the linters installed:
+
+```bash
+PATH=/tmp/conventions/python/bin:$PATH
+python3 /tmp/conventions/check.py path/to/repo --list TS-04
+python3 /tmp/conventions/check.py path/to/repo --update
+```
+
+`--list` prints where one rule is missed. `--update` saves today's counts as the baseline.
+
+## Add it to a repository
+
+Add a step after the checkout, pinned to a commit:
+
+```yaml
+- uses: neon1llc/.github/conventions@<commit>
+```
+
+The settings live in the repository's `.conventions.json`: `ignore` lists paths that belong to someone else or are built, and `baseline` holds the counts. With `strict: "true"`, a count above its baseline fails the run. A count may fall, never rise.
+
+## How it works
+
+`check.py` reads tracked files, runs ESLint, Stylelint, ShellCheck, Ruff, actionlint, and zizmor with the settings here, and maps each finding to a rule ID. Generated and vendored files are skipped. A file whose header names another path is a copy: it counts once, as a copy, and its style is checked where its source lives.
+
+Terraform formatting, types, tests, and secrets stay in each repository's own checks.
+
+## Test it
+
+```bash
+python3 -m unittest discover -s conventions
+```

@@ -1,0 +1,22 @@
+# conventions/action.yml - Counts convention misses in the checked-out repository and adds them to the run's summary.
+# It reports and passes. With strict, it fails when a count is above the baseline in .conventions.json.
+
+name: Code conventions
+description: Count where a repository misses the shared code conventions
+
+inputs:
+  strict:
+    description: Fail when a count is above the repository's baseline
+    default: "false"
+
+runs:
+  using: composite
+  steps:
+    # Its own folder, so nothing is installed into the repository or the machine
+    - shell: bash
+      env:
+        TOOLS: ${{ runner.temp }}/conventions
+        SOURCE: ${{ github.action_path }}
+        STRICT: ${{ inputs.strict }}
+      run: |
+        "$SOURCE/run.sh" "$TOOLS" "$GITHUB_WORKSPACE" "$STRICT"
