@@ -15,6 +15,8 @@ options=()
 mkdir -p "$tools"
 cp "$here"/{check.py,requirements.txt,package.json,package-lock.json,eslint.config.mjs,stylelint.config.mjs} "$tools/"
 python3 -m venv "$tools/python"
+# Python from python.org on a Mac trusts no certificates until it is told where they are; pip carries its own list
+export SSL_CERT_FILE="${SSL_CERT_FILE:-$("$tools/python/bin/python" -m pip._vendor.certifi)}"
 "$tools/python/bin/pip" install --quiet --disable-pip-version-check -r "$tools/requirements.txt"
 npm ci --prefix "$tools" --ignore-scripts --no-audit --no-fund --silent
 
