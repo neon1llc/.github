@@ -96,6 +96,16 @@ class CheckTests(unittest.TestCase):
         misses.pop("REPO-08")
         self.assertEqual(dict(misses), {})
 
+    # A linter that breaks must stop the run; silence would read as clean
+    def test_broken_linter_is_an_error(self):
+        build(self.root, {"src/torn.js": "// src/torn.js - Torn.\nconst = ;\n"})
+        with self.assertRaisesRegex(RuntimeError, "torn.js"):
+            check.inspect(self.root)
+        repo = check.Repo(self.root)
+        with self.assertRaisesRegex(RuntimeError, "ruff failed"):
+            check.run(repo, ["ruff", "check", "--no-such-option"], ["src/torn.js"])
+        self.assertEqual(repo.ran, {})
+
     # Report passes, a baseline holds, and one more miss fails
     def test_ratchet(self):
         build(self.root, {"src/old.js": BAD["src/old.js"][1]})

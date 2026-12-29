@@ -113,6 +113,7 @@ class Repo:
         listed = subprocess.run(["git", "-C", str(root), "ls-files", "-z"], capture_output=True, text=True, check=True)
         self.tracked = [name for name in listed.stdout.split("\0") if name and (root / name).is_file()]
         self.misses: dict[str, list[str]] = defaultdict(list)
+        self.ran: dict[str, int] = {}
         self.files = []
         for name in self.tracked:
             if SKIP.search(name) or name.startswith(ignored) or self.generated(name):
@@ -148,12 +149,13 @@ class Repo:
         self.misses[rule].append(where)
 
 
-# Run a linter over a list of files; findings make most of them exit with 1
-def run(command: list[str], cwd: Path) -> str:
-    result = subprocess.run(command, cwd=cwd, capture_output=True, text=True)
-    if result.returncode not in (0, 1, 2) and not result.stdout:
-        raise RuntimeError(f"{Path(command[0]).name} failed: {result.stderr.strip()[-400:]}")
-    return result.stdout
+# Run a linter and read its JSON. Findings exit with 1; anything else is a broken run, never "no misses"
+def run(repo: Repo, command: list[str], files: list[str]) -> list[dict]:
+    result = subprocess.run([*command, *files], cwd=repo.root, capture_output=True, text=True)
+    if result.returncode not in (0, 1) or not result.stdout.strip():
+        raise RuntimeError(f"{command[0]} failed: {result.stderr.strip()[-400:]}")
+    repo.ran[command[0]] = len(files)
+    return json.loads(result.stdout) or []
 
 
 # Paths from a linter come back absolute or with ./ in front
@@ -226,7 +228,7 @@ def check_shell(repo: Repo) -> None:
                 repo.add("SH-01", name)
             if not os.access(repo.root / name, os.X_OK):
                 repo.add("SH-08", name)
-    for found in json.loads(run(["shellcheck", "-f", "json", "-S", "warning", *scripts], repo.root) or "[]"):
+    for found in run(repo, ["shellcheck", "-f", "json", "-S", "warning"], scripts):
         repo.add("SH-02", f"{found['file']}:{found['line']} SC{found['code']}")
 
 
@@ -239,8 +241,8 @@ def check_python(repo: Repo) -> None:
     # A test's name and signature are fixed by its runner
     is_test = lambda name: Path(name).name.startswith("test_") or "tests" in Path(name).parts
     rules = {"I001": "PY-05", "E722": "PY-03", "B006": "PY-03", "S602": "PY-03", "ANN201": "PY-02"}
-    out = run(["ruff", "check", "--isolated", "--no-cache", "--output-format", "json", "--select", "I001,E722,B006,S602,ANN201", "--line-length", "120", "--config", "lint.isort.force-sort-within-sections=true", *files], repo.root)
-    for found in json.loads(out or "[]"):
+    command = ["ruff", "check", "--isolated", "--no-cache", "--output-format", "json", "--select", "I001,E722,B006,S602,ANN201", "--line-length", "120", "--config", "lint.isort.force-sort-within-sections=true"]
+    for found in run(repo, command, files):
         name = short(repo, found["filename"])
         if found["code"] in rules and not (found["code"] == "ANN201" and is_test(name)):
             repo.add(rules[found["code"]], f"{name}:{found['location']['row']}")
@@ -280,11 +282,10 @@ def check_workflows(repo: Repo) -> None:
                 if len(lines) > 10:
                     repo.add("GHA-08", f"{name}: {job_id}, {step.get('name', 'a step')} ({len(lines)} lines)")
     # Its own runners are known by label; ShellCheck findings are counted for scripts
-    out = run(["actionlint", "-shellcheck=", "-pyflakes=", "-ignore", "label .+ is unknown", "-format", "{{json .}}", *files], repo.root)
-    for found in json.loads(out or "[]") or []:
+    command = ["actionlint", "-shellcheck=", "-pyflakes=", "-ignore", "label .+ is unknown", "-format", "{{json .}}"]
+    for found in run(repo, command, files):
         repo.add("GHA-09", f"{found['filepath']}:{found['line']} {found['message'][:80]}")
-    out = subprocess.run(["zizmor", "--offline", "--quiet", "--format", "json", "--no-exit-codes", *files], cwd=repo.root, capture_output=True, text=True).stdout
-    for found in json.loads(out or "[]"):
+    for found in run(repo, ["zizmor", "--offline", "--quiet", "--format", "json", "--no-exit-codes"], files):
         judged = found["determinations"]
         # A kept token is always a guess to the tool, since it can't see what later steps do
         sure = judged["confidence"] != "Low" or found["ident"] == "artipacked"
@@ -345,7 +346,9 @@ def lint_json(repo: Repo, tool: str, options: list[str], files: list[str]) -> li
         raise RuntimeError(f"{tool} failed: {done.stderr.strip()[-400:]}")
 
     with ThreadPoolExecutor(4) as pool:
-        return [entry for part in pool.map(one, batches) for entry in part]
+        entries = [entry for part in pool.map(one, batches) for entry in part]
+    repo.ran[tool] = len(entries)
+    return entries
 
 
 def check_scripts(repo: Repo) -> None:
@@ -353,6 +356,9 @@ def check_scripts(repo: Repo) -> None:
     options = ["--no-config-lookup", "--config", str(HERE / "eslint.config.mjs"), "--format", "json", "--no-warn-ignored", "--no-error-on-unmatched-pattern"]
     for entry in lint_json(repo, "eslint", options, files) if files else []:
         for found in entry["messages"]:
+            # A file it can't parse has no other findings, so the run would look clean
+            if found.get("fatal"):
+                raise RuntimeError(f"eslint can't read {short(repo, entry['filePath'])}:{found.get('line')} {found['message']}")
             if found["ruleId"] in ESLINT:
                 repo.add(ESLINT[found["ruleId"]], f"{short(repo, entry['filePath'])}:{found['line']}")
 
@@ -395,6 +401,18 @@ def table(repo: Repo) -> str:
     return "\n".join(lines) if len(lines) > 2 else "No misses."
 
 
+# Which linters ran, their versions, and how many files each one read
+def proof(repo: Repo) -> str:
+    lines = ["| Linter | Version | Files read |", "|---|---|---:|"]
+    for tool, count in sorted(repo.ran.items()):
+        # The machine may have its own copy; name the one that ran
+        local = HERE / "node_modules/.bin" / tool
+        command = str(local) if local.exists() else tool
+        said = subprocess.run([command, "--version"], capture_output=True, text=True).stdout
+        lines.append(f"| {tool} | {re.search(r'[0-9]+[.][0-9.]+', said)[0]} | {count} |")
+    return "\n".join(lines) if len(lines) > 2 else "No files for a linter to read."
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Count where a repository misses the shared code conventions.")
     parser.add_argument("repo", nargs="?", default=".", type=Path)
@@ -410,7 +428,7 @@ def main() -> int:
     if args.list:
         print("\n".join(repo.misses.get(args.list, [])) or f"{args.list}: no misses")
         return 0
-    report = table(repo)
+    report = f"{table(repo)}\n\n{proof(repo)}"
     print(report)
     if summary := os.environ.get("GITHUB_STEP_SUMMARY"):
         with open(summary, "a", encoding="utf-8") as out:
@@ -420,7 +438,10 @@ def main() -> int:
         (repo.root / SETTINGS).write_text(json.dumps(settings, indent=2) + "\n", encoding="utf-8")
     risen = [rule for rule, count in counts.items() if count > repo.settings.get("baseline", {}).get(rule, 0)]
     if risen and args.strict:
-        print(f"\nAbove the baseline: {', '.join(risen)}. See where with --list RULE.", file=sys.stderr)
+        # The new miss is one of these; the baseline holds a count, not places
+        for rule in risen:
+            print(f"\n{rule} is above its baseline: {RULES[rule]}")
+            print("\n".join(f"  {where}" for where in repo.misses[rule]))
         return 1
     return 0
 
