@@ -67,7 +67,7 @@ Remote across the US, or on site by arrangement.
 
 #### This site
 
-- **[neon1-corpus](https://github.com/neon1llc/neon1-corpus).** neon1's public writing, in Markdown, shared by the site, 1NEON, and Neo. CC BY-ND 4.0 text, FSL-1.1 tools.
+- **[neon1-corpus](https://github.com/neon1llc/neon1-corpus).** neon1's public writing, in Markdown, shared by the site, 1NEON, bright, and Neo. CC BY-ND 4.0 text, FSL-1.1 tools.
 - **[neon1-site](https://github.com/neon1llc/neon1-site).** The neon1.tech website, its Knowledge Center, and its blog. FSL-1.1 code, CC BY-ND 4.0 text.
 - **[neon1-1NEON](https://github.com/neon1llc/neon1-1NEON).** 1NEON, the client portal. MIT.
 - **[neon1-chat](https://github.com/neon1llc/neon1-chat).** Neo, the site's assistant, answering from neon1's public pages. FSL-1.1 code, CC BY-ND 4.0 text.
