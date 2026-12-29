@@ -25,6 +25,8 @@ BAD = {
     "src/case.ts": ("TS-05", "// src/case.ts - Case.\nexport function Bad_name() {}\n"),
     "src/hook.ts": ("TS-06", "// src/hook.ts - Hook.\nexport function plain() { useThing(); }\ndeclare function useThing(): void;\n"),
     "src/BigThing.tsx": ("TS-12", "// src/BigThing.tsx - Name.\n"),
+    "src/ring.ts": ("TS-15", "// src/ring.ts - One side of a circle.\nimport { k } from \"./ring-back\";\nexport const j = () => k;\n"),
+    "src/ring-back.ts": ("TS-15", "// src/ring-back.ts - The other side of the circle.\nimport { j } from \"./ring.js\";\nexport const k = () => j;\n"),
     "src/old.js": ("JS-02", "// src/old.js - Var.\nvar e = 1;\nexport { e };\n"),
     "src/quiet.js": ("JS-04", "// src/quiet.js - Empty.\ntry { go(); } catch {}\n"),
     "src/spare.js": ("JS-05", "// src/spare.js - Spare.\nconst f = 1;\n"),
@@ -51,6 +53,9 @@ BAD = {
 }
 GOOD = {
     "src/tidy.tsx": "// src/tidy.tsx - Tidy.\nexport const Tidy = ({ w }: { w: string }) => <p style={{ \"--w\": w }} />;\n",
+    "src/shape.ts": "// src/shape.ts - A type may come back the other way.\nimport type { Drawn } from \"./draw\";\nexport type Shape = { drawn: Drawn };\n",
+    "src/draw.ts": "// src/draw.ts - Imports one way.\nimport { type Shape } from \"./shape\";\nexport type Drawn = Shape[];\n",
+    "src/drop.ts": "// src/drop.ts - Naming a key to leave it out uses it.\nexport const drop = ({ id, ...rest }: Record<string, string>) => rest;\n",
     "src/tidy.test.ts": "// src/tidy.test.ts - A test may trust a value it made.\nexport const i = (x?: string) => x!.length;\n",
     "src/tokens.css": "/* src/tokens.css - Tokens. */\n:root {\n  --ink: #111;\n}\n\n@media (width >= 40rem) { .tidy { color: var(--ink); } }\n@media print { .tidy { display: none !important; } }\n.tidy[hidden] { display: none !important; }\n",
     "scripts/tidy.sh": "#!/usr/bin/env bash\n\n# scripts/tidy.sh - Tidy.\n\nset -euo pipefail\n\ncat <<'EOF'\n\ttabs are text here\nEOF\n",

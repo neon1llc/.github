@@ -37,6 +37,7 @@ RULES = {
     "TS-08": "effect with missing dependencies",
     "TS-12": "file name not in kebab-case",
     "TS-13": "folder over 40 files",
+    "TS-15": "files that import each other in a circle",
     "JS-02": "`var`, or `let` that never changes",
     "JS-04": "empty block",
     "JS-05": "unused name",
@@ -204,6 +205,53 @@ def check_files(repo: Repo) -> None:
         code = sum(1 for name in repo.files if str(Path(name).parent) == folder and Path(name).suffix in CODE)
         if code > 40:
             repo.add("TS-13", f"{folder}/ ({code} files)")
+
+
+# --- Imports ---
+
+IMPORT = re.compile(r"""^\s*(?:import|export)\s+(?!type\b)(?:[^;'"]*?\sfrom\s+)?['"](\.[^'"]+)""", re.M)
+
+
+# The file a relative import opens: as written, with its extension left off, or `.js` standing for a TypeScript file
+def opened(files: set[str], source: str, target: str) -> str | None:
+    path = os.path.normpath(os.path.join(os.path.dirname(source), target))
+    stem = re.sub(r"\.m?js$", "", path)
+    tries = [path, *(base + end for base in (path, stem) for end in sorted(SCRIPT)), *(f"{path}/index{end}" for end in sorted(SCRIPT))]
+    return next((name for name in tries if name in files), None)
+
+
+# Files that can each be reached from the other (Tarjan's strongly connected components). `import type` is left out, since it's gone once built
+def check_imports(repo: Repo) -> None:
+    files = set(repo.of(*SCRIPT))
+    goes = {name: sorted({to for target in IMPORT.findall(repo.read(name)) if (to := opened(files, name, target))}) for name in files}
+    order: dict[str, int] = {}
+    low: dict[str, int] = {}
+    stack: list[str] = []
+    for start in sorted(files):
+        if start in order:
+            continue
+        # Each entry is a file and the imports left to follow, kept in a list because a long chain would overflow Python's own
+        order[start] = low[start] = len(order)
+        stack.append(start)
+        path = [(start, iter(goes[start]))]
+        while path:
+            name, rest = path[-1]
+            following = next(rest, None)
+            if following is None:
+                path.pop()
+                if path:
+                    low[path[-1][0]] = min(low[path[-1][0]], low[name])
+                if low[name] == order[name]:
+                    circle = stack[stack.index(name):]
+                    del stack[stack.index(name):]
+                    if len(circle) > 1:
+                        repo.add("TS-15", " and ".join(sorted(circle)))
+            elif following not in order:
+                order[following] = low[following] = len(order)
+                stack.append(following)
+                path.append((following, iter(goes[following])))
+            elif following in stack:
+                low[name] = min(low[name], order[following])
 
 
 # --- Shell ---
@@ -377,7 +425,7 @@ def check_styles(repo: Repo) -> None:
             repo.add(STYLELINT[found["rule"]], f"{name}:{found['line']}")
 
 
-CHECKS = (check_files, check_shell, check_python, check_terraform, check_workflows, check_words, check_scripts, check_styles)
+CHECKS = (check_files, check_imports, check_shell, check_python, check_terraform, check_workflows, check_words, check_scripts, check_styles)
 
 
 # Every miss in one repository, by rule
