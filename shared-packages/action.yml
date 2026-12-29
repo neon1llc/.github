@@ -1,0 +1,36 @@
+# shared-packages/action.yml - Puts a product's update to the newest @neon1llc packages on one branch and starts its checks.
+#
+# The job needs `contents: write`, `actions: write`, and `packages: read`, and a checkout of the working branch.
+
+name: shared packages
+description: Pushes chore/shared-packages when a shared @neon1llc package has a newer version. It never merges.
+
+inputs:
+  checks:
+    description: Workflow files to start on the branch, separated by spaces. A push made with the job's own token starts none
+    default: ""
+
+runs:
+  using: composite
+  steps:
+    - id: bump
+      shell: bash
+      env:
+        NODE_AUTH_TOKEN: ${{ github.token }}
+        ACTION: ${{ github.action_path }}
+        # Git reads its sign-in from here, so nothing is written into the checkout's settings
+        GIT_CONFIG_COUNT: "3"
+        GIT_CONFIG_KEY_0: user.name
+        GIT_CONFIG_VALUE_0: pradeeptathineni
+        GIT_CONFIG_KEY_1: user.email
+        GIT_CONFIG_VALUE_1: 16650553+pradeeptathineni@users.noreply.github.com
+        GIT_CONFIG_KEY_2: credential.https://github.com.helper
+        GIT_CONFIG_VALUE_2: '!f() { test "$1" = get && echo username=x-access-token && echo "password=$NODE_AUTH_TOKEN"; }; f'
+      run: node "$ACTION/bump.mjs"
+    - if: steps.bump.outputs.pushed == 'true' && inputs.checks != ''
+      shell: bash
+      env:
+        GH_TOKEN: ${{ github.token }}
+        CHECKS: ${{ inputs.checks }}
+        REPO: ${{ github.repository }}
+      run: for file in $CHECKS; do gh workflow run "$file" --repo "$REPO" --ref chore/shared-packages; done

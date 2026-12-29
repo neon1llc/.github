@@ -6,6 +6,7 @@ neon1's organization-wide GitHub files.
 - [`SECURITY.md`](SECURITY.md) and [`SUPPORT.md`](SUPPORT.md) are the defaults for repositories without their own.
 - [`CONTRIBUTING.md`](CONTRIBUTING.md) explains how to report problems and propose changes.
 - [`.github/workflows/quality.yml`](.github/workflows/quality.yml) is the reusable action, workflow, and secret check. `docs.yml` calls it here.
+- [`shared-packages/`](shared-packages/action.yml) is the action that puts a product's update to the newest `@neon1llc` packages on one branch. It never merges.
 - [`.github/workflows/docs.yml`](.github/workflows/docs.yml) checks Markdown and links. [`.markdownlint-cli2.yaml`](.markdownlint-cli2.yaml) configures Markdownlint.
 
 ## Checks
