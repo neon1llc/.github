@@ -4,12 +4,17 @@
   "private": true,
   "description": "Checks a neon1 repository against the shared code conventions.",
   "type": "module",
-  "engines": { "node": ">=22" },
-  "scripts": { "test": "python3 -m unittest discover -s ." },
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "python3 -m unittest discover -s ."
+  },
   "license": "MIT",
   "dependencies": {
     "eslint": "10.17.0",
     "eslint-plugin-react-hooks": "7.1.1",
+    "postcss": "8.5.35",
     "stylelint": "18.3.0",
     "typescript": "5.9.3",
     "typescript-eslint": "8.79.0"

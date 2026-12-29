@@ -46,6 +46,8 @@ RULES = {
     "CSS-04": "`!important`",
     "CSS-05": "old min- or max-width form",
     "CSS-07": "selector written twice",
+    "CSS-11": "layout set twice for one selector",
+    "CSS-12": "gap, margin, or padding off the spacing scale",
     "MIX-01": "style written in TSX",
     "SH-01": "not strict Bash",
     "SH-02": "ShellCheck finding",
@@ -425,7 +427,16 @@ def check_styles(repo: Repo) -> None:
             repo.add(STYLELINT[found["rule"]], f"{name}:{found['line']}")
 
 
-CHECKS = (check_files, check_imports, check_shell, check_python, check_terraform, check_workflows, check_words, check_scripts, check_styles)
+# Layout is read across files, which Stylelint can't do
+def check_layout(repo: Repo) -> None:
+    files = repo.of(".css")
+    if files:
+        done = subprocess.run(["node", str(HERE / "layout.mjs"), str(repo.root), *files], capture_output=True, text=True, check=True)
+        for miss in json.loads(done.stdout):
+            repo.add(miss["rule"], f"{miss['file']}:{miss['line']}")
+
+
+CHECKS = (check_files, check_imports, check_shell, check_python, check_terraform, check_workflows, check_words, check_scripts, check_styles, check_layout)
 
 
 # Every miss in one repository, by rule
