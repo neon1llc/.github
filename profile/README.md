@@ -58,20 +58,26 @@ Remote across the US, or on site by arrangement.
 
 #### Security guides
 
+Each one after the first takes a part of it further, from home to a SOC 2 audit.
+
 - **[Ready, Secure, Go](https://github.com/neon1llc/ready-secure-go).** Security steps for each kind of space, from a home network to an office preparing for SOC 2. CC BY-SA 4.0 text, MIT code.
-- **[SOC 2 readiness, step by step](https://github.com/neon1llc/soc-2-readiness).** A control map, evidence checklists, and what to fix before an audit. CC BY-SA 4.0 text, MIT code.
+- **[Household tech handbook](https://github.com/neon1llc/household-tech-handbook).** Passwords, backups, the router, kids' devices, and helping aging parents. CC BY-SA 4.0 text, MIT code.
+- **[Phishing awareness session kit](https://github.com/neon1llc/phishing-awareness-kit).** Slides, exercises, and a one-page takeaway for an hour on scams and safer accounts. CC BY-SA 4.0 text, MIT code.
 - **[Incident response for small teams](https://github.com/neon1llc/incident-response-for-small-teams).** A runbook, playbooks, tabletop exercises, and templates. CC BY-SA 4.0 text, MIT code.
 - **[Compliance basics](https://github.com/neon1llc/compliance-basics).** Short explanations of HIPAA, PCI DSS, privacy, accessibility, and more. CC BY-SA 4.0 text, MIT code.
-- **[Phishing awareness session kit](https://github.com/neon1llc/phishing-awareness-kit).** Slides, exercises, and a one-page takeaway for an hour on scams and safer accounts. CC BY-SA 4.0 text, MIT code.
-- **[Household tech handbook](https://github.com/neon1llc/household-tech-handbook).** Passwords, backups, the router, kids' devices, and helping aging parents. CC BY-SA 4.0 text, MIT code.
+- **[SOC 2 readiness, step by step](https://github.com/neon1llc/soc-2-readiness).** A control map, evidence checklists, and what to fix before an audit. CC BY-SA 4.0 text, MIT code.
 
-#### This site
+#### How neon1 is built
 
+What each one uses is above it. [See the diagrams](https://neon1.tech/knowledge/company/architecture/).
+
+- **[neon1-aws-core](https://github.com/neon1llc/neon1-aws-core).** Terraform for neon1.tech on AWS. FSL-1.1 code, CC BY-ND 4.0 text.
+- **[neon1-app-core](https://github.com/neon1llc/neon1-app-core).** The design and the parts that the site and the portals share. FSL-1.1 code, CC BY-ND 4.0 text.
 - **[neon1-corpus](https://github.com/neon1llc/neon1-corpus).** neon1's public writing, in Markdown, shared by the site, 1NEON, bright, and Neo. CC BY-ND 4.0 text, FSL-1.1 tools.
 - **[neon1-site](https://github.com/neon1llc/neon1-site).** The neon1.tech website, its Knowledge Center, and its blog. FSL-1.1 code, CC BY-ND 4.0 text.
-- **[neon1-1NEON](https://github.com/neon1llc/neon1-1NEON).** 1NEON, the client portal. MIT.
 - **[neon1-chat](https://github.com/neon1llc/neon1-chat).** Neo, the site's assistant, answering from neon1's public pages. FSL-1.1 code, CC BY-ND 4.0 text.
-- **[neon1-aws-core](https://github.com/neon1llc/neon1-aws-core).** Terraform for neon1.tech on AWS. FSL-1.1 code, CC BY-ND 4.0 text.
+- **[neon1-1NEON](https://github.com/neon1llc/neon1-1NEON).** 1NEON, the client portal. MIT.
+- **[neon1-harness](https://github.com/neon1llc/neon1-harness).** Signs in test accounts and replays made-up projects from first call to handover. MIT.
 
 ---
 
