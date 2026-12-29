@@ -85,7 +85,7 @@ STYLELINT = {
     "color-no-hex": "CSS-01",
     "selector-max-id": "CSS-03",
     "selector-class-pattern": "CSS-03",
-    "declaration-no-important": "CSS-04",
+    "neon1/no-important": "CSS-04",
     "media-feature-range-notation": "CSS-05",
     "no-duplicate-selectors": "CSS-07",
 }
