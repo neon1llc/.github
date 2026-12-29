@@ -30,7 +30,7 @@ The settings live in the repository's `.conventions.json`: `ignore` lists paths 
 
 ## How it works
 
-`check.py` reads tracked files, runs ESLint, Stylelint, ShellCheck, Ruff, actionlint, and zizmor with the settings here, and maps each finding to a rule ID. Generated and vendored files are skipped. A file whose header names another path is a copy: it counts once, as a copy, and its style is checked where its source lives.
+`check.py` reads tracked files, runs ESLint, Stylelint, ShellCheck, Ruff, actionlint, and zizmor with the settings here, and maps each finding to a rule ID. Each run lists the linters, their versions, and how many files each one read; a linter that breaks fails the run. Generated and vendored files are skipped. A file whose header names another path is a copy: it counts once, as a copy, and its style is checked where its source lives.
 
 Terraform formatting, types, tests, and secrets stay in each repository's own checks.
 
