@@ -1,0 +1,20 @@
+# refs/action.yml - Fails when a script, workflow, or Terraform file names something that no longer exists.
+# Nothing in the repository is installed or run.
+
+name: Broken references
+description: Find imports, exported names, and file paths that no longer exist
+
+runs:
+  using: composite
+  steps:
+    # Its own folder, so nothing is installed into the repository or the machine
+    - shell: bash
+      env:
+        TOOLS: ${{ runner.temp }}/refs
+        SOURCE: ${{ github.action_path }}
+      run: |
+        set -euo pipefail
+        mkdir -p "$TOOLS"
+        cp "$SOURCE/package.json" "$SOURCE/package-lock.json" "$SOURCE/check.mjs" "$TOOLS/"
+        npm ci --prefix "$TOOLS" --ignore-scripts --no-audit --no-fund --silent
+        node "$TOOLS/check.mjs" "$GITHUB_WORKSPACE"

@@ -1,0 +1,14 @@
+{
+  "name": "neon1-refs",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Finds imports, exported names, and file paths that no longer exist.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "typescript": "5.9.3"
+  }
+}
