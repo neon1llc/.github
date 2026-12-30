@@ -38,7 +38,7 @@ RULES = {
     "TS-12": "file name not in kebab-case",
     "TS-13": "folder over 40 files",
     "TS-15": "files that import each other in a circle",
-    "TS-17": "browser storage used outside `browser-store.ts`",
+    "TS-17": "browser storage used directly, not through `@neon1llc/ui/browser-store`",
     "JS-02": "`var`, or `let` that never changes",
     "JS-04": "empty block",
     "JS-05": "unused name",
@@ -261,7 +261,7 @@ def check_imports(repo: Repo) -> None:
                 low[name] = min(low[name], order[following])
 
 
-# One file per app reads and writes browser storage, so blocked, full, or damaged storage is handled in one place
+# Every product reads and writes browser storage through @neon1llc/ui/browser-store, which handles blocked, full, or damaged storage
 def check_storage(repo: Repo) -> None:
     for name in repo.of(".ts", ".tsx"):
         if Path(name).name.startswith("browser-store.") or re.search(r"\.(test|spec|stories|d)\.tsx?$|(^|/)(e2e|tests?|scripts)/", name):
