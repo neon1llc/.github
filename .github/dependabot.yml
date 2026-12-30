@@ -1,0 +1,13 @@
+# .github/dependabot.yml - Monthly update PRs for the workflow actions.
+
+# A new version waits a week before it is proposed, long enough for a bad release to be pulled. Security updates never wait.
+version: 2
+updates:
+  # Actions stay pinned to commit SHAs; Dependabot moves the SHA and the version comment together
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: monthly }
+    cooldown: { default-days: 7 }
+    open-pull-requests-limit: 2
+    groups:
+      actions: { patterns: ["*"] }
