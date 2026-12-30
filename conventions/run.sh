@@ -14,6 +14,7 @@ options=()
 # The checker reads its linters from beside itself, so it runs from the tools folder
 mkdir -p "$tools"
 cp "$here"/{check.py,requirements.txt,package.json,package-lock.json,eslint.config.mjs,stylelint.config.mjs,layout.mjs} "$tools/"
+cp -R "$here/../LICENSES" "$tools/"
 python3 -m venv "$tools/python"
 # Python from python.org on a Mac trusts no certificates until it is told where they are; pip carries its own list
 export SSL_CERT_FILE="${SSL_CERT_FILE:-$("$tools/python/bin/python" -m pip._vendor.certifi)}"

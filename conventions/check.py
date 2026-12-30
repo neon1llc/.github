@@ -74,6 +74,8 @@ RULES = {
     "REPO-03": "changelog heading without a version and date",
     "REPO-05": "copy of a file owned elsewhere",
     "REPO-08": "missing baseline file",
+    "REPO-09": "license that isn't the approved text, word for word",
+    "REPO-10": "own trademark page, where the shared one covers it",
 }
 # A linter's own rule name to ours
 ESLINT = {
@@ -415,6 +417,30 @@ def check_words(repo: Repo) -> None:
             repo.add("REPO-08", name)
 
 
+
+# --- Licenses ---
+
+# A license's words alone: no copyright line, punctuation, or line breaks
+def license_words(text: str) -> str:
+    terms = re.sub(r"^\s*Copyright (\(c\) )?(\d{4}|<year>|\$\{year\}).*$", "", text, flags=re.I | re.M)
+    return " ".join(re.findall(r"\w+", terms.lower()))
+
+
+def check_licenses(repo: Repo) -> None:
+    approved = {license_words(path.read_text(encoding="utf-8")) for path in (HERE / "LICENSES").glob("*.txt")}
+    if not approved:
+        raise SystemExit("no approved licenses beside the check; conventions/run.sh copies them there")
+    for name in ("LICENSE", "LICENSE.md", "LICENSE-CODE"):
+        if name not in repo.tracked:
+            continue
+        text = repo.read(name)
+        if license_words(text) not in approved and "all rights reserved" not in text.lower():
+            repo.add("REPO-09", name)
+    # The shared repository is the one place the page lives
+    if "TRADEMARK.md" in repo.tracked and "LICENSES/MIT.txt" not in repo.tracked:
+        repo.add("REPO-10", "TRADEMARK.md")
+
+
 # --- ESLint and Stylelint ---
 
 # Files go in batches, so a long list never passes the command length limit
@@ -471,7 +497,7 @@ def check_layout(repo: Repo) -> None:
             repo.add(miss["rule"], f"{miss['file']}:{miss['line']}")
 
 
-CHECKS = (check_files, check_imports, check_storage, check_shell, check_python, check_terraform, check_workflows, check_words, check_scripts, check_styles, check_layout)
+CHECKS = (check_files, check_imports, check_storage, check_shell, check_python, check_terraform, check_workflows, check_words, check_licenses, check_scripts, check_styles, check_layout)
 
 
 # Every miss in one repository, by rule

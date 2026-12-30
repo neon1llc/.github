@@ -34,6 +34,8 @@ The settings live in the repository's `.conventions.json`: `ignore` lists paths 
 
 `layout.mjs` reads every stylesheet together, because layout is patched across files as often as inside one. CSS-11 is a selector given the same layout property twice, where the first never shows. One rule for several things followed by a narrower rule for one of them is a base and its variant, and isn't counted. CSS-12 is a gap, margin, or padding typed as a length over 2px instead of a step of the spacing scale.
 
+A `LICENSE` or `LICENSE-CODE` has to be one of the texts in [`LICENSES/`](../LICENSES/), word for word, apart from its copyright line. What each license covers goes in `NOTICE`. A repository that grants no license, and says "All rights reserved", has nothing to compare.
+
 Terraform formatting, types, tests, and secrets stay in each repository's own checks.
 
 ## Test it

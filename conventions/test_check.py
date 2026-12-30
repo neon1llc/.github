@@ -108,7 +108,17 @@ class CheckTests(unittest.TestCase):
         misses.pop("REPO-08")
         self.assertEqual(dict(misses), {})
 
-    # A linter that breaks must stop the run; silence would read as clean
+    # The copyright line is the repository's own, and so is a refusal to license; anything else is the approved text
+    def test_licenses_keep_the_approved_text(self):
+        mit = (HERE / "LICENSES/MIT.txt").read_text(encoding="utf-8")
+        mine = mit.replace("<year> <copyright holders>", "2026 The Lantern Authors")
+        for text, misses in ((mine, []), ("Copyright 2026 A. All rights reserved.\n", []), ("Read this first.\n\n" + mine, ["LICENSE"]), (mine.replace("free of charge", "for a fee"), ["LICENSE"])):
+            with self.subTest(text[:30]):
+                build(self.root, {"LICENSE": text, "TRADEMARK.md": "# Names\n"})
+                found = check.inspect(self.root).misses
+                self.assertEqual(found["REPO-09"], misses)
+                self.assertEqual(found["REPO-10"], ["TRADEMARK.md"])
+
     def test_one_comment_covers_a_terraform_group(self):
         header = "# infra/main.tf - Two jobs.\n\n"
         role, policy, topic = ('resource "aws_iam_role" "api" {\n}\n\n', 'resource "aws_iam_role_policy" "api" {\n}\n\n', 'resource "aws_sns_topic" "news" {\n}\n')
@@ -118,6 +128,7 @@ class CheckTests(unittest.TestCase):
         self.assertEqual(check.uncommented_blocks(header + role + policy), [])
         self.assertEqual(check.uncommented_blocks(header + lookup + "# Reads one table\n" + role + "# Release news\n" + topic), [])
 
+    # A linter that breaks must stop the run; silence would read as clean
     def test_broken_linter_is_an_error(self):
         build(self.root, {"src/torn.js": "// src/torn.js - Torn.\nconst = ;\n"})
         with self.assertRaisesRegex(RuntimeError, "torn.js"):

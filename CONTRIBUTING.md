@@ -11,4 +11,4 @@ Use the issue forms for reproducible bugs and documentation fixes. Report securi
 
 ## Licenses
 
-Each repository sets its own terms in its `LICENSE`, `LICENSE-CODE`, `NOTICE`, and `TRADEMARK.md` files. Code and writing can have different terms. Name any license conditions on your contribution in the pull request.
+Each repository's `LICENSE` and `LICENSE-CODE` hold the license texts, and its `NOTICE` says what each one covers. Code and writing can have different terms. Names and logos follow [TRADEMARK.md](TRADEMARK.md). Name any license conditions on your contribution in the pull request.
