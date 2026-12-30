@@ -38,6 +38,7 @@ RULES = {
     "TS-12": "file name not in kebab-case",
     "TS-13": "folder over 40 files",
     "TS-15": "files that import each other in a circle",
+    "TS-17": "browser storage used outside `browser-store.ts`",
     "JS-02": "`var`, or `let` that never changes",
     "JS-04": "empty block",
     "JS-05": "unused name",
@@ -260,6 +261,17 @@ def check_imports(repo: Repo) -> None:
                 low[name] = min(low[name], order[following])
 
 
+# One file per app reads and writes browser storage, so blocked, full, or damaged storage is handled in one place
+def check_storage(repo: Repo) -> None:
+    for name in repo.of(".ts", ".tsx"):
+        if Path(name).name.startswith("browser-store.") or re.search(r"\.(test|spec|stories|d)\.tsx?$|(^|/)(e2e|tests?|scripts)/", name):
+            continue
+        for number, line in enumerate(repo.read(name).split("\n"), 1):
+            if re.search(r"\b(?:localStorage|sessionStorage)(?:\.|\))", line.split("//")[0]):
+                repo.add("TS-17", f"{name}:{number}")
+
+
+
 # --- Shell ---
 
 def check_shell(repo: Repo) -> None:
@@ -304,6 +316,27 @@ def check_python(repo: Repo) -> None:
 
 # --- Terraform ---
 
+def uncommented_blocks(text: str) -> list[int]:
+    """Where a resource, module, or data block says nothing about itself.
+
+    A comment above or inside covers the block, and the ones after it that carry the same name: a role and its policies have one
+    meaning. A description says it already, and a lookup has nothing to add. The file's header covers a file about one name."""
+    names = {first if kind == "module" else second for kind, first, second in re.findall(r'^(resource|module|data) +"([^"]+)"(?: +"([^"]+)")?', text, re.M)}
+    if len(names) == 1 and text.startswith("#"):
+        return []
+    bare, covered = [], set()
+    for block in re.finditer(r'^(resource|module|data) +"([^"]+)"(?: +"([^"]+)")? *\{(?:[^\n]*\}$|.*?^\})', text, re.M | re.S):
+        kind, name = block[1], block[3] or block[2]
+        before = re.sub(r"^(?:import|ephemeral [^{]*)\{.*?^\}\s*\Z", "", text[:block.start()], flags=re.M | re.S)
+        above = re.search(r"(?:^#[^\n]*\n)+\n*\Z", before, re.M)
+        said = bool(above and above.start() > 0) or bool(re.search(r"^\s+#", block[0], re.M))
+        if said or re.search(r"^  (?:alarm_description|description|comment|statement_id) +=", block[0], re.M) or (kind == "data" and block[2] != "aws_iam_policy_document") or name in covered:
+            covered.add(name)
+        else:
+            bare.append(block.start())
+    return bare
+
+
 def check_terraform(repo: Repo) -> None:
     for name in repo.of(".tf"):
         text = repo.read(name)
@@ -312,10 +345,8 @@ def check_terraform(repo: Repo) -> None:
             body = block[0]
             if not re.search(r"\bdescription\s*=", body) or (block[1] == "variable" and not re.search(r"\btype\s*=", body)):
                 repo.add("TF-02", f"{name}:{line(block.start())}")
-        for block in re.finditer(r'^(resource|module|data) "', text, re.M):
-            before = text[:block.start()].removesuffix("\n").rsplit("\n", 1)[-1].strip()
-            if not before.startswith("#"):
-                repo.add("TF-03", f"{name}:{line(block.start())}")
+        for at in uncommented_blocks(text):
+            repo.add("TF-03", f"{name}:{line(at)}")
         for test in re.finditer(r'(env|environment|stage)\s*[!=]=\s*"\w+"', text):
             repo.add("TF-04", f"{name}:{line(test.start())}")
 
@@ -440,7 +471,7 @@ def check_layout(repo: Repo) -> None:
             repo.add(miss["rule"], f"{miss['file']}:{miss['line']}")
 
 
-CHECKS = (check_files, check_imports, check_shell, check_python, check_terraform, check_workflows, check_words, check_scripts, check_styles, check_layout)
+CHECKS = (check_files, check_imports, check_storage, check_shell, check_python, check_terraform, check_workflows, check_words, check_scripts, check_styles, check_layout)
 
 
 # Every miss in one repository, by rule

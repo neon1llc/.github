@@ -25,6 +25,7 @@ BAD = {
     "src/case.ts": ("TS-05", "// src/case.ts - Case.\nexport function Bad_name() {}\n"),
     "src/hook.ts": ("TS-06", "// src/hook.ts - Hook.\nexport function plain() { useThing(); }\ndeclare function useThing(): void;\n"),
     "src/BigThing.tsx": ("TS-12", "// src/BigThing.tsx - Name.\n"),
+    "src/panel.ts": ("TS-17", "// src/panel.ts - Panel.\nexport const open = () => localStorage.getItem(\"open\") === \"1\";\n"),
     "src/ring.ts": ("TS-15", "// src/ring.ts - One side of a circle.\nimport { k } from \"./ring-back\";\nexport const j = () => k;\n"),
     "src/ring-back.ts": ("TS-15", "// src/ring-back.ts - The other side of the circle.\nimport { j } from \"./ring.js\";\nexport const k = () => j;\n"),
     "src/old.js": ("JS-02", "// src/old.js - Var.\nvar e = 1;\nexport { e };\n"),
@@ -47,7 +48,7 @@ BAD = {
     "scripts/bare.py": ("PY-03", "# scripts/bare.py - Bare.\ntry:\n    pass\nexcept:\n    pass\n"),
     "scripts/order.py": ("PY-05", "# scripts/order.py - Order.\nimport sys\nimport os\n\nprint(os, sys)\n"),
     "infra/variables.tf": ("TF-02", "# infra/variables.tf - Inputs.\nvariable \"a\" { type = string }\nvariable \"b\" {\n  type = string\n}\n"),
-    "infra/main.tf": ("TF-03", "# infra/main.tf - Queue.\n\nresource \"aws_sqs_queue\" \"main\" {\n}\n"),
+    "infra/main.tf": ("TF-03", "# infra/main.tf - Queue.\n\nresource \"aws_sqs_queue\" \"main\" {\n}\n\nresource \"aws_sns_topic\" \"news\" {\n}\n"),
     "infra/switch.tf": ("TF-04", "# infra/switch.tf - Switch.\nlocals {\n  big = var.env == \"prod\"\n}\n"),
     ".github/workflows/run.yml": ("GHA-07", "# .github/workflows/run.yml - Run.\nname: run\non: push\npermissions: {}\njobs:\n  go:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v5\n"),
     "docs/two.md": ("MD-01", "# One\n\n# Two\n"),
@@ -108,6 +109,15 @@ class CheckTests(unittest.TestCase):
         self.assertEqual(dict(misses), {})
 
     # A linter that breaks must stop the run; silence would read as clean
+    def test_one_comment_covers_a_terraform_group(self):
+        header = "# infra/main.tf - Two jobs.\n\n"
+        role, policy, topic = ('resource "aws_iam_role" "api" {\n}\n\n', 'resource "aws_iam_role_policy" "api" {\n}\n\n', 'resource "aws_sns_topic" "news" {\n}\n')
+        lookup = 'data "aws_region" "here" {}\n\n'
+        self.assertEqual(len(check.uncommented_blocks(header + role + topic)), 2)
+        self.assertEqual(len(check.uncommented_blocks(header + "# Reads one table\n" + role + policy + topic)), 1)
+        self.assertEqual(check.uncommented_blocks(header + role + policy), [])
+        self.assertEqual(check.uncommented_blocks(header + lookup + "# Reads one table\n" + role + "# Release news\n" + topic), [])
+
     def test_broken_linter_is_an_error(self):
         build(self.root, {"src/torn.js": "// src/torn.js - Torn.\nconst = ;\n"})
         with self.assertRaisesRegex(RuntimeError, "torn.js"):
