@@ -125,12 +125,14 @@ class Repo:
         self.misses: dict[str, list[str]] = defaultdict(list)
         self.ran: dict[str, int] = {}
         self.files = []
+        self.scripts: list[str] | None = None
         for name in self.tracked:
             if SKIP.search(name) or name.startswith(ignored) or self.generated(name):
                 continue
-            # A copy answers to the rules where its source lives; here it only counts as a copy
+            # A copy answers to the rules where its source lives; here it counts as a copy, unless CI compares it with that source
             if source := self.copied_from(name):
-                self.add("REPO-05", f"{name} from {source}")
+                if not self.compared(name):
+                    self.add("REPO-05", f"{name} from {source}")
             else:
                 self.files.append(name)
 
@@ -151,6 +153,14 @@ class Repo:
         head = "\n".join(self.read(name).splitlines()[:8])
         found = re.search(rf"(?:^|\s)((?:packages|src|shared|tools|lambda|\.github)/(?:\S+/)?{re.escape(Path(name).name)}) - ", head)
         return found[1] if found and not name.endswith(found[1]) else ""
+
+    # A workflow runs `<script> check`, and that script names the copy by its full path
+    def compared(self, name: str) -> bool:
+        if self.scripts is None:
+            flows = "\n".join(self.read(flow) for flow in self.tracked if re.match(r"\.github/workflows/[^/]+\.ya?ml$", flow))
+            ran = set(re.findall(r"^[^#\n]*?(?<![\w./-])(?:\./)?((?:scripts|tools|ops)/[\w./-]+) +(?:--)?check\b", flows, re.M))
+            self.scripts = [self.read(script) for script in self.tracked if script in ran]
+        return any(re.search(rf"(?<![\w./-]){re.escape(name)}(?![\w./-])", text) for text in self.scripts)
 
     def of(self, *suffixes: str) -> list[str]:
         return [name for name in self.files if Path(name).suffix in suffixes]

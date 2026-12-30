@@ -128,6 +128,21 @@ class CheckTests(unittest.TestCase):
         self.assertEqual(check.uncommented_blocks(header + role + policy), [])
         self.assertEqual(check.uncommented_blocks(header + lookup + "# Reads one table\n" + role + "# Release news\n" + topic), [])
 
+    # A copy stops counting once a workflow compares it: the script runs with `check` and names the copy. Its style is still the source's
+    def test_a_compared_copy_does_not_count(self):
+        copy = BAD["src/lib/gear.js"][1]
+        script = "#!/usr/bin/env bash\n\n# scripts/copies.sh - Copies.\n\nset -euo pipefail\n\necho {}\n"
+        flow = "# .github/workflows/copies.yml - Copies.\njobs:\n  copies:\n    steps:\n      {}\n"
+        cases = (("src/lib/gear.js", "- run: scripts/copies.sh check", 0), ("src/lib/other.js", "- run: scripts/copies.sh check", 1),
+                 ("src/lib/gear.js", "- run: scripts/copies.sh sync", 1), ("src/lib/gear.js", "# - run: scripts/copies.sh check", 1),
+                 ("old/src/lib/gear.js", "- run: scripts/copies.sh check", 1))
+        for named, step, count in cases:
+            with self.subTest(named=named, step=step):
+                build(self.root, {"src/lib/gear.js": copy, "scripts/copies.sh": script.format(named), ".github/workflows/copies.yml": flow.format(step)})
+                repo = check.Repo(self.root)
+                self.assertEqual(len(repo.misses["REPO-05"]), count)
+                self.assertNotIn("src/lib/gear.js", repo.files)
+
     # A linter that breaks must stop the run; silence would read as clean
     def test_broken_linter_is_an_error(self):
         build(self.root, {"src/torn.js": "// src/torn.js - Torn.\nconst = ;\n"})

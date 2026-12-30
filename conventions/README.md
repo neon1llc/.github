@@ -30,7 +30,7 @@ The settings live in the repository's `.conventions.json`: `ignore` lists paths 
 
 ## How it works
 
-`check.py` reads tracked files, runs ESLint, Stylelint, ShellCheck, Ruff, actionlint, and zizmor with the settings here, and maps each finding to a rule ID. Each run lists the linters, their versions, and how many files each one read; a linter that breaks fails the run. Generated and vendored files are skipped. A file whose header names another path is a copy: it counts once, as a copy, and its style is checked where its source lives.
+`check.py` reads tracked files, runs ESLint, Stylelint, ShellCheck, Ruff, actionlint, and zizmor with the settings here, and maps each finding to a rule ID. Each run lists the linters, their versions, and how many files each one read; a linter that breaks fails the run. Generated and vendored files are skipped. A file whose header names another path is a copy: its style is checked where its source lives. It counts once, as a copy, unless a workflow runs `<script> check` and that script names the copy's full path: then CI already compares it with its source.
 
 `layout.mjs` reads every stylesheet together, because layout is patched across files as often as inside one. CSS-11 is a selector given the same layout property twice, where the first never shows. One rule for several things followed by a narrower rule for one of them is a base and its variant, and isn't counted. CSS-12 is a gap, margin, or padding typed as a length over 2px instead of a step of the spacing scale.
 
