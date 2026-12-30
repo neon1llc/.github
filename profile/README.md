@@ -53,7 +53,6 @@ Remote across the US, or on site by arrangement.
 #### Tools
 
 - **[AWS CLIP](https://github.com/neon1llc/aws-clip).** AWS CLI Plus: account checks and approval prompts around the AWS CLI. MIT.
-- **[DeployOps](https://github.com/neon1llc/deploy-ops).** Deploys with checks, approvals, and rollback. Apache-2.0.
 - **[refmark](https://github.com/neon1llc/refmark).** Flags changed sources your documents cite, for review. MIT.
 
 #### Security guides
