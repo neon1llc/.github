@@ -327,7 +327,7 @@ def uncommented_blocks(text: str) -> list[int]:
     bare, covered = [], set()
     for block in re.finditer(r'^(resource|module|data) +"([^"]+)"(?: +"([^"]+)")? *\{(?:[^\n]*\}$|.*?^\})', text, re.M | re.S):
         kind, name = block[1], block[3] or block[2]
-        before = re.sub(r"^(?:import|ephemeral [^{]*)\{.*?^\}\s*\Z", "", text[:block.start()], flags=re.M | re.S)
+        before = re.sub(r"^(?:import|ephemeral)[^{]*\{.*?^\}\s*\Z", "", text[:block.start()], flags=re.M | re.S)
         above = re.search(r"(?:^#[^\n]*\n)+\n*\Z", before, re.M)
         said = bool(above and above.start() > 0) or bool(re.search(r"^\s+#", block[0], re.M))
         if said or re.search(r"^  (?:alarm_description|description|comment|statement_id) +=", block[0], re.M) or (kind == "data" and block[2] != "aws_iam_policy_document") or name in covered:
