@@ -68,7 +68,7 @@ Each one after the first takes a part of it further, from home to a SOC 2 audit.
 
 #### How neon1 is built
 
-What each one uses is above it. [See the diagrams](https://neon1.tech/knowledge/company/architecture/).
+What each one uses is above it. [How neon1 is built](https://neon1.tech/knowledge/company/architecture/).
 
 - **[neon1-aws-core](https://github.com/neon1llc/neon1-aws-core).** Terraform for neon1.tech on AWS. FSL-1.1 code, CC BY-ND 4.0 text.
 - **[neon1-app-core](https://github.com/neon1llc/neon1-app-core).** The design and the parts that the site and the portals share. FSL-1.1 code, CC BY-ND 4.0 text.
